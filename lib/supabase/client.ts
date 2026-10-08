@@ -1,5 +1,5 @@
 import { createBrowserClient } from "@supabase/ssr";
-import { isSupabaseConfigured } from "./config";
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "./config";
 
 export { isSupabaseConfigured };
 
@@ -8,8 +8,5 @@ export function createClient() {
     throw new Error("Supabase não configurado.");
   }
 
-  return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  );
+  return createBrowserClient(supabaseUrl(), supabaseAnonKey());
 }

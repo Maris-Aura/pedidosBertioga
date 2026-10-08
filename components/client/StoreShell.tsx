@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { CartProvider } from "@/context/CartContext";
 import { getStoreBySlug, subscribeDemoDb } from "@/lib/demo-db";
+import { startCatalogPolling } from "@/lib/orders-sync";
 import { storeAvailability } from "@/lib/store-hours";
 import type { Store } from "@/lib/types";
 import { StoreMark } from "@/components/ui/StoreMark";
+import { SiteCredit } from "@/components/ui/SiteCredit";
 
 export function StoreShell({
   storeSlug,
@@ -24,8 +26,19 @@ export function StoreShell({
       setReady(true);
     };
     load();
-    return subscribeDemoDb(load);
+    const current = getStoreBySlug(storeSlug);
+    const stopPoll = current ? startCatalogPolling(current.id, load) : undefined;
+    const unsub = subscribeDemoDb(load);
+    return () => {
+      unsub();
+      stopPoll?.();
+    };
   }, [storeSlug]);
+
+  useEffect(() => {
+    if (!store?.name) return;
+    document.title = store.name;
+  }, [store?.name]);
 
   if (!ready) {
     return <div className="p-8 text-center text-sm text-gray-500">Carregando loja...</div>;
@@ -51,40 +64,49 @@ export function StoreShell({
     );
   }
 
+  const availability = storeAvailability(store);
+
   return (
-    <div style={{ ["--store-color" as string]: store.primary_color }}>
-      <header className="bg-slate-900 text-white px-3 py-2.5 sticky top-0 z-50 pt-[max(0.625rem,env(safe-area-inset-top))]">
-        <div className="max-w-4xl mx-auto flex justify-between items-center gap-3 text-sm">
-          <Link href={`/${store.slug}`} className="flex items-center gap-2 min-w-0">
-            <StoreMark store={store} size={36} />
-            <span className="min-w-0">
-              <span className="font-bold text-base block truncate" style={{ color: store.primary_color }}>
-                {store.name}
-              </span>
-              <span className="text-[11px] text-slate-300 block">
-                {store.hours} · Bertioga
-              </span>
-            </span>
-          </Link>
-          <div className="flex items-center gap-2 shrink-0">
-            <Link href={`/${store.slug}/conta`} className="text-[11px] font-bold text-slate-200">
+    <div
+      className="min-h-full flex flex-col bg-[#f6f4f1] w-full max-w-full overflow-x-hidden"
+      style={{ ["--store-color" as string]: store.primary_color }}
+    >
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-black/5 pt-[max(0.5rem,env(safe-area-inset-top))]">
+        <div className="max-w-4xl mx-auto px-4 py-2.5 flex items-center gap-3">
+          <div className="flex flex-col shrink-0 leading-tight">
+            <Link href={`/${store.slug}/conta`} className="text-xs font-bold">
               Meus pedidos
             </Link>
-            <span
-              className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
-                storeAvailability(store).receiving
-                  ? "bg-emerald-400/20 text-emerald-200"
-                  : store.paused_high_demand
-                    ? "bg-amber-400/20 text-amber-200"
-                    : "bg-red-400/20 text-red-200"
-              }`}
+            <Link
+              href={`/${store.slug}/avaliacoes`}
+              className="text-[11px] font-semibold text-slate-500"
             >
-              {storeAvailability(store).label}
-            </span>
+              Avaliações
+            </Link>
           </div>
+          <Link href={`/${store.slug}`} className="flex-1 flex items-center justify-center gap-2 min-w-0">
+            <StoreMark store={store} size={28} />
+            <span className="font-semibold text-sm truncate">{store.name}</span>
+          </Link>
+          <span
+            className={`text-[11px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full shrink-0 ${
+              availability.receiving
+                ? "bg-emerald-500 text-white"
+                : store.paused_high_demand
+                  ? "bg-amber-500 text-white"
+                  : "bg-red-600 text-white"
+            }`}
+          >
+            {availability.label}
+          </span>
         </div>
       </header>
-      <CartProvider store={store}>{children}</CartProvider>
+      <CartProvider store={store}>
+        {children}
+        <footer className="mt-auto pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <SiteCredit />
+        </footer>
+      </CartProvider>
     </div>
   );
 }

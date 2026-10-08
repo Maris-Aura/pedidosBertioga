@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isSupabaseConfigured } from "./config";
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "./config";
 
 export async function updateSupabaseSession(request: NextRequest) {
   const response = NextResponse.next({ request });
@@ -9,9 +9,7 @@ export async function updateSupabaseSession(request: NextRequest) {
     return response;
   }
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  const supabase = createServerClient(supabaseUrl(), supabaseAnonKey(),
     {
       cookies: {
         getAll() {

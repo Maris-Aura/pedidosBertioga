@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { contrastText, formatCurrency } from "@/lib/format";
 import { storeIsReceivingOrders } from "@/lib/store-hours";
+import { storeAllowsScheduledOrders } from "@/lib/order-schedule";
 
 export function CartBar({ storeSlug }: { storeSlug: string }) {
   const { items, itemCount, subtotal, store } = useCart();
@@ -33,16 +34,16 @@ export function CartBar({ storeSlug }: { storeSlug: string }) {
           </div>
           <div className="font-bold text-lg">{formatCurrency(subtotal)}</div>
         </div>
-        {storeIsReceivingOrders(store) ? (
+        {storeIsReceivingOrders(store) || storeAllowsScheduledOrders(store) ? (
           <Link
             href={`/${storeSlug}/checkout`}
             className="font-extrabold px-5 py-2.5 rounded-lg text-sm hover:opacity-90 shrink-0"
             style={{ backgroundColor: store.primary_color, color: ink }}
           >
-            Ver pedido
+            {storeIsReceivingOrders(store) ? "Ver pedido" : "Agendar pedido"}
           </Link>
         ) : (
-          <span className="text-xs text-slate-400 shrink-0">Loja fechada</span>
+          <span className="text-xs text-slate-400 shrink-0">Loja pausada</span>
         )}
       </div>
     </div>

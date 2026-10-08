@@ -12,7 +12,7 @@ export function SoundAlert({ visible }: { visible: boolean }) {
         Novo pedido recebido
       </div>
       <span className="text-xs font-bold bg-white text-red-600 px-3 py-1.5 rounded-lg">
-        Aceite o pedido para silenciar
+        Novo pedido — o som toca nesta tela
       </span>
     </div>
   );

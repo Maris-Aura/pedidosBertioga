@@ -7,12 +7,14 @@ export function StoreMark({
   store: Pick<Store, "name" | "logo_url" | "primary_color">;
   size?: number;
 }) {
-  const className = "rounded-xl object-cover shrink-0";
+  const className = "rounded-xl object-contain bg-white shrink-0";
   if (store.logo_url) {
+    const src =
+      store.logo_url === "/stores/acai.svg" ? "/stores/acai.png" : store.logo_url;
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={store.logo_url}
+        src={src}
         alt={store.name}
         width={size}
         height={size}

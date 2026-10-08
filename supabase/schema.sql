@@ -59,11 +59,38 @@ create table if not exists public.option_items (
   price numeric(10,2) not null default 0
 );
 
+-- Grupos globais reutilizáveis (preferidos em relação a product_options)
+create table if not exists public.complement_groups (
+  id uuid primary key default gen_random_uuid(),
+  store_id uuid not null references public.stores(id) on delete cascade,
+  name text not null,
+  min_quantity int not null default 0,
+  max_quantity int not null default 1,
+  is_required boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.complement_items (
+  id uuid primary key default gen_random_uuid(),
+  group_id uuid not null references public.complement_groups(id) on delete cascade,
+  name text not null,
+  price numeric(10,2) not null default 0,
+  description text not null default '',
+  is_available boolean not null default true
+);
+
+create table if not exists public.product_complement_groups (
+  product_id uuid not null references public.products(id) on delete cascade,
+  group_id uuid not null references public.complement_groups(id) on delete cascade,
+  primary key (product_id, group_id)
+);
+
 create table if not exists public.neighborhoods (
   id uuid primary key default gen_random_uuid(),
   store_id uuid not null references public.stores(id) on delete cascade,
   name text not null,
-  delivery_fee numeric(10,2) not null default 0
+  delivery_fee numeric(10,2) not null default 0,
+  delivery_minutes integer not null default 20
 );
 
 create table if not exists public.couriers (
@@ -118,6 +145,9 @@ alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.product_options enable row level security;
 alter table public.option_items enable row level security;
+alter table public.complement_groups enable row level security;
+alter table public.complement_items enable row level security;
+alter table public.product_complement_groups enable row level security;
 alter table public.neighborhoods enable row level security;
 alter table public.couriers enable row level security;
 alter table public.orders enable row level security;
@@ -145,6 +175,15 @@ create policy "options_public_read" on public.product_options
 create policy "option_items_public_read" on public.option_items
   for select using (true);
 
+create policy "complement_groups_public_read" on public.complement_groups
+  for select using (true);
+
+create policy "complement_items_public_read" on public.complement_items
+  for select using (true);
+
+create policy "product_complement_groups_public_read" on public.product_complement_groups
+  for select using (true);
+
 create policy "neighborhoods_public_read" on public.neighborhoods
   for select using (true);
 
@@ -156,6 +195,17 @@ create policy "order_items_public_insert" on public.order_items
 
 create policy "orders_public_select_own" on public.orders
   for select using (true);
+
+create table if not exists public.app_store_state (
+  store_id text primary key,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.app_store_state enable row level security;
+
+create policy "app_store_state_server" on public.app_store_state
+  for all using (true) with check (true);
 
 create table if not exists public.app_orders (
   id text primary key,
@@ -172,3 +222,17 @@ create policy "app_orders_server" on public.app_orders
   for all using (true) with check (true);
 
 alter publication supabase_realtime add table public.orders;
+
+create table if not exists public.store_mercadopago (
+  store_id text primary key,
+  public_key text not null,
+  access_token text not null,
+  webhook_secret text not null default '',
+  updated_at timestamptz not null default now()
+);
+
+alter table public.store_mercadopago enable row level security;
+
+drop policy if exists "store_mercadopago_server" on public.store_mercadopago;
+create policy "store_mercadopago_server" on public.store_mercadopago
+  for all using (true) with check (true);

@@ -10,18 +10,24 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted-foreground: #94a3b8;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
   scroll-padding-top: 7rem;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
 }
 
 .store-bg {
@@ -64,8 +70,13 @@ body {
     top: 0;
     width: var(--receipt-width);
     max-width: var(--receipt-width);
-    padding: 4mm;
+    padding: 2mm;
     color: #000;
     background: #fff;
+  }
+
+  #printable-receipt .thermal-copy-break {
+    page-break-after: always;
+    break-after: page;
   }
 }

@@ -4,7 +4,7 @@ Plataforma multi-loja de cardápio digital em [pedidosbertioga.com.br](https://p
 
 Lojas:
 - Fast Cuscuz e Açaí → `/acai`
-- Carioca Burguers → `/burger`
+- Carioca Burguers → `/burguer`
 
 ## Como rodar
 
@@ -29,9 +29,9 @@ Depois reinicie o `npm run dev`. Em produção (Vercel), coloque as mesmas vari�
 
 ## Acessos das lojas (demonstração)
 
-- Cliente: `/acai` e `/burger`
-- Admin Fast Cuscuz e Açaí: `acai@loja.com` / `admin123` em `/acai/admin`
-- Admin Carioca Burguers: `burger@loja.com` / `admin123` em `/burger/admin`
+- Cliente: `/acai` e `/burguer`
+- Admin Fast Cuscuz e Açaí: `acai@loja.com` em `/acai/admin`
+- Admin Carioca Burguers: `burguer@loja.com` em `/burguer/admin`
 - Master: `/master` com o e-mail e a senha do `.env.local`
 
 ## Supabase

@@ -5,14 +5,46 @@ import { X } from "lucide-react";
 import type { CatalogProduct, SelectedOption } from "@/lib/types";
 import { useCart } from "@/context/CartContext";
 import { contrastText, formatCurrency } from "@/lib/format";
+import { productSellingPrice } from "@/lib/product-discount";
+import { ProductPrice } from "@/components/ui/ProductPrice";
 import { FieldNotice } from "@/components/ui/Notice";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 
+function observationPlaceholder(product: CatalogProduct, categoryName?: string) {
+  const text = [
+    product.name,
+    product.description,
+    categoryName,
+    ...product.options.flatMap((option) => [
+      option.title,
+      ...option.items.map((item) => item.name),
+    ]),
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  if (text.includes("cuscuz")) return "Ex: sem cebola, sem coentro...";
+  if (text.includes("açaí") || text.includes("acai") || text.includes("granola")) {
+    return "Ex: sem granola, pouco açúcar...";
+  }
+  if (
+    text.includes("hambúrguer") ||
+    text.includes("hamburger") ||
+    text.includes("burger") ||
+    text.includes("smash")
+  ) {
+    return "Ex: sem cebola, sem picles...";
+  }
+  return "Ex: sem cebola, sem gelo...";
+}
+
 export function ProductModal({
   product,
+  categoryName,
   onClose,
 }: {
   product: CatalogProduct;
+  categoryName?: string;
   onClose: () => void;
 }) {
   const { addItem, store } = useCart();
@@ -48,7 +80,7 @@ export function ProductModal({
   }, [product.options, selectedIds]);
 
   const extras = selectedOptions.reduce((sum, item) => sum + item.price, 0);
-  const unitPrice = product.price + extras;
+  const unitPrice = productSellingPrice(product) + extras;
 
   function toggle(optionId: string, itemId: string, maxChoices: number) {
     setError(null);
@@ -94,6 +126,9 @@ export function ProductModal({
           <div>
             <h3 className="font-black text-xl text-slate-900">{product.name}</h3>
             <p className="text-xs text-gray-500 mt-1">{product.description}</p>
+            <div className="mt-2">
+              <ProductPrice product={product} size="lg" />
+            </div>
           </div>
           <button
             type="button"
@@ -114,13 +149,20 @@ export function ProductModal({
           />
         ) : null}
 
-        {product.options.map((option) => {
+        {product.options
+          .map((option) => ({
+            ...option,
+            items: option.items.filter((item) => !item.sold_out),
+          }))
+          .filter((option) => option.items.length > 0)
+          .map((option) => {
           const count = selectedIds[option.id]?.length ?? 0;
           return (
             <div key={option.id} className="space-y-2 text-sm border-t pt-3">
               <div className="flex justify-between gap-2">
                 <div className="font-bold text-xs" style={{ color: store.primary_color }}>
                   {option.title.toUpperCase()}
+                  {option.min_choices > 0 ? " *" : ""}
                   {option.max_choices > 1 ? ` (até ${option.max_choices})` : ""}
                 </div>
                 {option.max_choices > 1 ? (
@@ -133,18 +175,25 @@ export function ProductModal({
                 const checked = selectedIds[option.id]?.includes(item.id) ?? false;
                 return (
                   <label key={item.id} className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-2">
+                    <span className="flex items-center gap-2 min-w-0">
                       <input
                         type={option.max_choices === 1 ? "radio" : "checkbox"}
                         name={option.id}
                         checked={checked}
                         onChange={() => toggle(option.id, item.id, option.max_choices)}
-                        className="rounded"
+                        className="rounded shrink-0"
                       />
-                      {item.name}
+                      <span className="min-w-0">
+                        <span className="block">{item.name}</span>
+                        {item.description ? (
+                          <span className="block text-[11px] text-gray-500">
+                            {item.description}
+                          </span>
+                        ) : null}
+                      </span>
                     </span>
                     {item.price > 0 ? (
-                      <span className="text-xs font-bold text-slate-600">
+                      <span className="text-xs font-bold text-slate-600 shrink-0">
                         + {formatCurrency(item.price)}
                       </span>
                     ) : null}
@@ -162,7 +211,7 @@ export function ProductModal({
             onChange={(event) => setObservation(event.target.value)}
             className="mt-1 w-full border rounded-lg p-2 text-sm"
             rows={2}
-            placeholder="Ex: sem granola, pouco açúcar..."
+            placeholder={observationPlaceholder(product, categoryName)}
           />
         </label>
 

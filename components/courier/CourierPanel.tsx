@@ -8,7 +8,9 @@ import {
   updateOrderStatus,
 } from "@/lib/demo-db";
 import { startOrdersPolling } from "@/lib/orders-sync";
-import { formatCurrency, formatDateTime, orderStatusLabel, shortOrderId } from "@/lib/format";
+import { kitchenShouldSeeOrder } from "@/lib/order-ready";
+import { courierPaymentReminder } from "@/lib/dispatch";
+import { formatCurrency, formatDateTime, paymentLine, orderStatusLabel, shortOrderId } from "@/lib/format";
 import { fullDeliveryAddress } from "@/lib/maps";
 import { MapPreview } from "@/components/ui/MapPreview";
 import type { OrderWithDetails, StoreCatalog } from "@/lib/types";
@@ -46,7 +48,8 @@ export function CourierPanel({
         (order) =>
           order.courier_id === courierId &&
           order.order_type === "delivery" &&
-          order.status !== "delivered",
+          order.status !== "delivered" &&
+          kitchenShouldSeeOrder(order),
       ),
     [courierId, orders],
   );
@@ -86,6 +89,14 @@ export function CourierPanel({
               <div className="text-xs text-gray-500">{formatDateTime(order.created_at)}</div>
               <MapPreview query={query} />
               <div className="text-sm font-black">{formatCurrency(order.total_amount)}</div>
+              <div className="text-sm text-slate-700">
+                {paymentLine(order)}
+              </div>
+              {courierPaymentReminder(order) ? (
+                <div className="text-sm font-black rounded-xl px-3 py-2.5 bg-amber-100 text-amber-950">
+                  {courierPaymentReminder(order)}
+                </div>
+              ) : null}
               <button
                 type="button"
                 onClick={() => updateOrderStatus(order.id, "delivered")}

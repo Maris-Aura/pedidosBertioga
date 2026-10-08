@@ -20,7 +20,7 @@ async function hmacSha256(secret: string, data: string) {
 }
 
 function secret() {
-  return process.env.AUTH_SECRET || process.env.MASTER_PASSWORD || "pedidos-bertioga";
+  return process.env.AUTH_SECRET || process.env.MASTER_PASSWORD || "";
 }
 
 function utf8ToBase64Url(value: string) {

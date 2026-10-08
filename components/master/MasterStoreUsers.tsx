@@ -180,7 +180,7 @@ export function MasterStoreUsers({
         <h2 className="font-bold">Usuários de cada loja</h2>
         <p className="text-xs text-gray-500 mt-1">
           Cadastre o atendente aqui e use o mesmo e-mail e senha em /acai/admin ou
-          /burger/admin.
+          /burguer/admin.
         </p>
       </div>
 

@@ -6,8 +6,13 @@ import {
   masterCredentials,
   signMasterSession,
 } from "@/lib/auth/master";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limited = rateLimit(clientKey(request, "master-login"), 8, 15 * 60 * 1000);
+  if (!limited.ok) {
+    return NextResponse.json({ error: "Muitas tentativas. Aguarde alguns minutos." }, { status: 429 });
+  }
   if (!isMasterCredentialConfigured()) {
     return NextResponse.json(
       {

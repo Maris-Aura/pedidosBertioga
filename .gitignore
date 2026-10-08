@@ -44,3 +44,11 @@ next-env.d.ts
 
 # duplicate local copy
 /app - Copia/
+
+# supabase local temp
+/supabase/.temp/
+
+# temporary menu PDFs / downloaded photo cache
+/cardapio-fast-cuscuz*
+/scripts/.cardapio-assets/
+/qr-acai-cardapio.jpg

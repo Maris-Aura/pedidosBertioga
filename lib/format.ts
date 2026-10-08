@@ -1,4 +1,4 @@
-import type { Order, OrderStatus, OrderType, PaymentMethod } from "./types";
+import type { Order, OrderStatus, OrderType, PaymentDetail, PaymentMethod } from "./types";
 
 export function formatCurrency(value: number) {
   return value.toLocaleString("pt-BR", {
@@ -19,6 +19,13 @@ export function formatDateTime(iso: string) {
 
 export function shortOrderId(id: string) {
   return id.replace(/[^a-zA-Z0-9]/g, "").slice(-4).toUpperCase().padStart(4, "0");
+}
+
+export function orderNumberLabel(order: { id: string; display_number?: number }) {
+  if (order.display_number && order.display_number > 0) {
+    return String(order.display_number).padStart(4, "0");
+  }
+  return shortOrderId(order.id);
 }
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
@@ -49,10 +56,36 @@ export const KDS_ACTIVE_STATUSES: OrderStatus[] = [
 ];
 
 export const PAYMENT_LABEL: Record<PaymentMethod, string> = {
-  pix: "PIX",
-  card: "Cartão na Entrega",
-  cash: "Dinheiro",
+  pix: "Pix online",
+  card_online: "Carteira digital",
+  card: "Maquininha na entrega",
+  cash: "Dinheiro na entrega",
+  picpay: "PicPay",
 };
+
+export const PAYMENT_DETAIL_LABEL: Record<PaymentDetail, string> = {
+  credit: "crédito",
+  debit: "débito",
+  vr: "VR",
+};
+
+export function paymentLine(order: {
+  payment_method: PaymentMethod;
+  payment_status?: string;
+  payment_detail?: PaymentDetail | null;
+  change_for?: number | null;
+}) {
+  const base = PAYMENT_LABEL[order.payment_method] ?? order.payment_method;
+  const detail =
+    order.payment_method === "card" && order.payment_detail
+      ? ` · ${PAYMENT_DETAIL_LABEL[order.payment_detail]}`
+      : "";
+  const change =
+    order.payment_method === "cash" && order.change_for
+      ? ` · troco ${formatCurrency(order.change_for)}`
+      : "";
+  return `${base}${detail}${change}`;
+}
 
 export function orderStatusLabel(status: OrderStatus, orderType: OrderType = "delivery") {
   return orderType === "pickup" ? PICKUP_STATUS_LABEL[status] : ORDER_STATUS_LABEL[status];
@@ -80,27 +113,92 @@ export function digitsOnly(value: string) {
   return value.replace(/\D/g, "");
 }
 
-export function formatPhone(value: string) {
+/** Celular BR com WhatsApp: DDD (2) + 9 dígitos = 11. */
+export const BR_MOBILE_DIGITS = 11;
+
+export function phoneIsComplete(value: string) {
+  return digitsOnly(value).length >= BR_MOBILE_DIGITS;
+}
+
+export function formatCpf(value: string) {
   const digits = digitsOnly(value).slice(0, 11);
+  return digits
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+
+export function formatPhone(value: string) {
+  const digits = digitsOnly(value).slice(0, BR_MOBILE_DIGITS);
   if (digits.length <= 10) {
     return digits.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3").replace(/-$/, "");
   }
   return digits.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3").replace(/-$/, "");
 }
 
-export function whatsappLink(phone: string, text: string) {
+export function whatsappPhone(phone: string) {
   const digits = digitsOnly(phone);
-  const withCountry = digits.startsWith("55") ? digits : `55${digits}`;
-  return `https://wa.me/${withCountry}?text=${encodeURIComponent(text)}`;
+  return digits.startsWith("55") ? digits : `55${digits}`;
+}
+
+export function whatsappLink(phone: string, text: string) {
+  return `https://wa.me/${whatsappPhone(phone)}?text=${encodeURIComponent(text)}`;
+}
+
+export function whatsappAppLink(phone: string, text: string) {
+  return `whatsapp://send?phone=${whatsappPhone(phone)}&text=${encodeURIComponent(text)}`;
+}
+
+/** Abre o app do WhatsApp com a mensagem pronta, sem deixar aba extra no navegador. */
+export function openWhatsAppChat(phone: string, text: string) {
+  if (typeof window === "undefined") return;
+  const digits = digitsOnly(phone);
+  if (digits.length < 10) return;
+
+  const native = whatsappAppLink(phone, text);
+  const web = whatsappLink(phone, text);
+  let handedOff = false;
+  const markHandoff = () => {
+    handedOff = true;
+  };
+  window.addEventListener("blur", markHandoff);
+  window.addEventListener("pagehide", markHandoff);
+
+  const link = document.createElement("a");
+  link.href = native;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  window.setTimeout(() => {
+    window.removeEventListener("blur", markHandoff);
+    window.removeEventListener("pagehide", markHandoff);
+    if (!handedOff) {
+      window.open(web, "pb-whatsapp");
+    }
+  }, 700);
 }
 
 export function whatsappStatusMessage(
-  order: Pick<Order, "id" | "customer_name" | "status" | "order_type">,
+  order: Pick<
+    Order,
+    "id" | "customer_name" | "status" | "order_type" | "display_number" | "scheduled_for"
+  >,
   storeName: string,
 ) {
-  const code = shortOrderId(order.id);
+  const code = orderNumberLabel(order);
   const status = orderStatusLabel(order.status, order.order_type);
-  return `Olá ${order.customer_name}, seu pedido #${code} na ${storeName} está: ${status}.`;
+  const when = order.scheduled_for
+    ? ` Agendado para ${new Date(order.scheduled_for).toLocaleString("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      })}.`
+    : "";
+  return `Olá ${order.customer_name}, seu pedido #${code} na ${storeName} está: ${status}.${when}`;
 }
 
 export function contrastText(hex: string) {

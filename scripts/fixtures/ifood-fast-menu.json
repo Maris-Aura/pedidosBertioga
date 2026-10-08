@@ -1,0 +1,663 @@
+{
+    "code": "00",
+    "data": {
+        "menu": [
+            {
+                "code": "65537c27-cfb7-41a7-a12f-e445c22b15bf",
+                "name": "Cuscuz Nodestino",
+                "itens": [
+                    {
+                        "id": "1c3136cf-4c86-4db4-9189-eb2edad8faba",
+                        "code": "1c3136cf-4c86-4db4-9189-eb2edad8faba",
+                        "description": "Cuscuz com carne de panela G",
+                        "details": "Delicioso cuscuz grande com carne de panela bem temperada. Acompanhado de opcional de cheiro verde e vinagrete.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032214_8P75_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 35,
+                        "unitMinPrice": 35,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "78dd4510-2519-4e04-a156-75fde76b6d5f",
+                        "code": "78dd4510-2519-4e04-a156-75fde76b6d5f",
+                        "description": "Cuscuz com carne seca e requeijão",
+                        "details": "Cuscuz com carne seca e requeijão cremoso, acompanhado de vinagrete e creme de queijo por cima.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032203_M894_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 35,
+                        "unitMinPrice": 35,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "fb3e64e5-c247-4176-925c-8ee6f1234477",
+                        "code": "fb3e64e5-c247-4176-925c-8ee6f1234477",
+                        "description": "Cuscuz com coco",
+                        "details": "Cuscuz doce pequeno, de coco com leite de coco e leite condensado",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032224_773L_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 22,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "0c002ca4-bb82-4040-8345-46c6862c0863",
+                        "code": "0c002ca4-bb82-4040-8345-46c6862c0863",
+                        "description": "Cuscuz com Frango",
+                        "details": "Cuscuz recheado com frango desfiado e requeijão e creme de queijo por cima. Grátis vinagrete, opcional.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032156_BG34_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 26,
+                        "unitMinPrice": 26,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "2ab18f3e-9251-4f6b-9ee2-4f52d06307d4",
+                        "code": "2ab18f3e-9251-4f6b-9ee2-4f52d06307d4",
+                        "description": "Cuscuz com Mateiga",
+                        "details": "Cuscuz com Mateiga de leite",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032140_3T79_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 12,
+                        "unitMinPrice": 12,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "076a2c94-7e71-4044-afa0-1df99bc98557",
+                        "code": "076a2c94-7e71-4044-afa0-1df99bc98557",
+                        "description": "Cuscuz com ovo e Mussarela",
+                        "details": "Cuscuz simples com ovo e mussarela por cima.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032145_G86K_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 16,
+                        "unitMinPrice": 16,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "02c75a1b-fd41-4ac4-8e3f-8ec2d6bc39a6",
+                        "code": "02c75a1b-fd41-4ac4-8e3f-8ec2d6bc39a6",
+                        "description": "Cuscuz frango ao molho G",
+                        "details": "Cuscuz grande simples com frango ao molho.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032208_W2R8_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 34,
+                        "unitMinPrice": 34,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "4abdcf50-84a6-4b4b-bee4-a4f2729e0812",
+                        "code": "4abdcf50-84a6-4b4b-bee4-a4f2729e0812",
+                        "description": "Cuscuz Romeu e Julieta P",
+                        "details": "Cuscuz doce pequeno, romeu e Julieta. Recheado com queijo e goiabada com creme de queijo e goiabada por cima",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032221_9425_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 24,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "4138d35b-828f-44a2-a6ea-490e963245ca",
+                        "code": "4138d35b-828f-44a2-a6ea-490e963245ca",
+                        "description": "Cuscuz temperado M",
+                        "details": "Farofa de cuscuz temperado com todos os complementos que mais gostar.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609040240_3X3L_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 32,
+                        "unitMinPrice": 32,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    }
+                ]
+            },
+            {
+                "code": "f3c33740-62c5-49ee-aafd-1e1850a5869a",
+                "name": "Açai",
+                "itens": [
+                    {
+                        "id": "559ed6a1-21fd-4649-a17c-01d3963b592d",
+                        "code": "559ed6a1-21fd-4649-a17c-01d3963b592d",
+                        "description": "Açai na mamitex G",
+                        "details": "Açai grande caprichado, na marmitex. Conta com 3 acompanhamentos grátis, 2 frutas grátis e 1 cobertura grátis.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609030531_Z67O_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 60,
+                        "unitMinPrice": 60,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "SERVES_3"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "d283d0b4-5ec1-4116-af1a-ed282cd0154a",
+                        "code": "d283d0b4-5ec1-4116-af1a-ed282cd0154a",
+                        "description": "Açai puro (monte do seu jeito)",
+                        "details": "Açai no copo, escolhas os acompanhamentos adicionais que preferir ou apenas o açai puro para quem ama.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032022_13AA_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 17,
+                        "unitMinPrice": 17,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "91aea364-aa1e-4716-bc33-aef32d1d4a32",
+                        "code": "91aea364-aa1e-4716-bc33-aef32d1d4a32",
+                        "description": "Açai tradicional",
+                        "details": "Delicioso açai para quem ama o tradicional, com banana, leite em pó, leite condensado e granola.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032005_4V8N_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 25,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "166e0410-1714-474d-a016-fb22c7e50975",
+                        "code": "166e0410-1714-474d-a016-fb22c7e50975",
+                        "description": "Bueno",
+                        "details": "Açaí no copo com creme de avelã white, leite em pó, leite condensado e 1 fruta grátis.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032001_FY0Y_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 30,
+                        "unitMinPrice": 30,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "35d833ce-19dc-4e78-b741-5bf1967b942c",
+                        "code": "35d833ce-19dc-4e78-b741-5bf1967b942c",
+                        "description": "Duo Açai e Cupuaçu",
+                        "details": "Copo meio açai e meio cupuaçu, para quem ama essa duplinha refrescante. Grátis um acompanhamento, 1 fruta e 1 cobertura.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032111_0I9B_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 25,
+                        "unitMinPrice": 25,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "95b9855f-d22e-4b5c-8746-2bb461a994c5",
+                        "code": "95b9855f-d22e-4b5c-8746-2bb461a994c5",
+                        "description": "Especial Cookies",
+                        "details": "Açai com creme de cookies,leite em pó, leite condensado e 1 fruta grátis.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609030433_0MZ3_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 30,
+                        "unitMinPrice": 30,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "5212727f-ef07-49fa-9261-a386725812be",
+                        "code": "5212727f-ef07-49fa-9261-a386725812be",
+                        "description": "Napolitano",
+                        "details": "Açai no copo com creme de leitinho, creme de chocolate e creme de morango.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032106_J9QX_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 28,
+                        "unitMinPrice": 28,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "15d5f438-ede1-4c60-a102-e7a7f5608f5f",
+                        "code": "15d5f438-ede1-4c60-a102-e7a7f5608f5f",
+                        "description": "Ninho e Nutela",
+                        "details": "Delicioso aça com creme de Ninho e creme de avelã, mais 2 acompanhamentos e 1 fruta grátis.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609031946_T96H_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 31,
+                        "unitMinPrice": 31,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "bd2975af-5f6d-4dcc-9529-85d235207813",
+                        "code": "bd2975af-5f6d-4dcc-9529-85d235207813",
+                        "description": "Ninho trufado",
+                        "details": "Delicioso açai no copo com 3 camadas de Ninho 3 camadas de creme de leitinho, leite condemsafo e 1 fruta.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032055_8I4W_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 30,
+                        "unitMinPrice": 30,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "cf0c9d3a-5739-4626-870e-6b20b6fea8a7",
+                        "code": "cf0c9d3a-5739-4626-870e-6b20b6fea8a7",
+                        "description": "Sensação",
+                        "details": "Açai no copo com creme de morango, creme de chocolate e Ovomaltine.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032102_6E27_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 28,
+                        "unitMinPrice": 28,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "b310cd14-b23c-4194-82d5-137b42500839",
+                        "code": "b310cd14-b23c-4194-82d5-137b42500839",
+                        "description": "Super morango",
+                        "details": "Açai no copo com 3 camadas de morango, 3 acompanhamentos inclus, creme de avelã e leite condensado.",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609031149_D0NH_.jpeg",
+                        "needChoices": true,
+                        "unitPrice": 31,
+                        "unitMinPrice": 31,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    }
+                ]
+            },
+            {
+                "code": "2f494a83-f368-41d9-8f1a-985892688a52",
+                "name": "Bebidas",
+                "itens": [
+                    {
+                        "id": "9e77b9bf-c0eb-4a74-b26b-26c2d788b471",
+                        "code": "9e77b9bf-c0eb-4a74-b26b-26c2d788b471",
+                        "description": "Água sem gás 500ml",
+                        "details": "Água sem gás 500ml",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609040011_T2QC_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 5,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "38203d95-3895-4d96-be69-dcabffe58e0b",
+                        "code": "38203d95-3895-4d96-be69-dcabffe58e0b",
+                        "description": "Coca-Cola 200ml",
+                        "details": "Coca-Cola 200ml",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609040016_DOV3_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 5,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "721aa526-f10e-40b5-a74e-316e67b8fab3",
+                        "code": "721aa526-f10e-40b5-a74e-316e67b8fab3",
+                        "description": "Coca-Cola 600ml",
+                        "details": "Coca-Cola 600ml",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032324_71EK_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 10,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "f6bbb09d-9a44-48cd-94db-0319308c8f7e",
+                        "code": "f6bbb09d-9a44-48cd-94db-0319308c8f7e",
+                        "description": "Coca-Cola zero 600ml",
+                        "details": "Coca-Cola zero 600ml",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609040012_OG12_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 11,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "23c48949-aa49-4755-8250-61a66b42d8f6",
+                        "code": "23c48949-aa49-4755-8250-61a66b42d8f6",
+                        "description": "Guaraná Antárctica 200ml",
+                        "details": "Guaraná Antárctica 200ml",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609040014_SB12_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 5,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "5b7c6b22-b569-48f7-a1fc-8abcdaa485da",
+                        "code": "5b7c6b22-b569-48f7-a1fc-8abcdaa485da",
+                        "description": "Guaraná Antárctica 600ml",
+                        "details": "Guaraná Antárctica 600ml",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609032325_O2T0_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 9,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    },
+                    {
+                        "id": "aa66ca36-17d6-4fa5-8a1a-a2615d5f8a8c",
+                        "code": "aa66ca36-17d6-4fa5-8a1a-a2615d5f8a8c",
+                        "description": "Suco Del Valle Uva 290ml",
+                        "details": "Suco Del Valle sabor Uva 290ml",
+                        "logoUrl": "bd057d81-4a7a-42b7-8fd0-66e6297cb1f4/202609040023_HDJ9_.jpeg",
+                        "needChoices": false,
+                        "unitPrice": 6,
+                        "ean": "",
+                        "scalePrices": [],
+                        "productTags": [
+                            {
+                                "group": "PORTION_SIZE",
+                                "tags": [
+                                    "NOT_APPLICABLE"
+                                ]
+                            }
+                        ],
+                        "availability": "AVAILABLE",
+                        "enabled": true,
+                        "externalCode": "",
+                        "type": "DEFAULT"
+                    }
+                ]
+            }
+        ]
+    }
+}

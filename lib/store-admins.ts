@@ -1,6 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 import { digestPassword, passwordsMatch, signPayload, verifyPayload } from "@/lib/auth/passwords";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
+import type { StoreAdminSession } from "@/lib/auth/access";
+import {
+  isSupabaseConfigured,
+  supabaseServerKey,
+  supabaseUrl,
+} from "@/lib/supabase/config";
+
+export type { StoreAdminSession } from "@/lib/auth/access";
 
 export type StoredStoreAdmin = {
   id: string;
@@ -8,17 +15,6 @@ export type StoredStoreAdmin = {
   email: string;
   password_digest: string;
 };
-
-export type StoreAdminSession = {
-  email: string;
-  role: "admin";
-  storeId: string;
-};
-
-const SEED_ADMINS = [
-  { id: "user-acai", store_id: "store-acai", email: "acai@loja.com", password: "admin123" },
-  { id: "user-burger", store_id: "store-burger", email: "burger@loja.com", password: "admin123" },
-];
 
 type GlobalStore = typeof globalThis & { __pbStoreAdmins?: StoredStoreAdmin[] };
 
@@ -30,9 +26,7 @@ function memoryStore() {
 
 function supabaseAdmin() {
   if (!isSupabaseConfigured()) return null;
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  return createClient(supabaseUrl(), supabaseServerKey(),
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
 }
@@ -200,22 +194,34 @@ export async function removeRemoteStoreAdmin(id: string, cookieToken?: string) {
   return { ok: true as const, users };
 }
 
+export async function findStoreAdmin(email: string, storeId?: string, cookieToken?: string) {
+  const typed = email.trim().toLowerCase();
+  const normalized = typed === "burger@loja.com" ? "burguer@loja.com" : typed;
+  const { users } = await collectStoreAdmins(cookieToken);
+  return (
+    users.find((user) => {
+      const userEmail = user.email === "burger@loja.com" ? "burguer@loja.com" : user.email;
+      if (userEmail !== normalized) return false;
+      if (storeId && user.store_id !== storeId) return false;
+      return true;
+    }) ?? null
+  );
+}
+
 export async function authenticateStoreAdmin(
   email: string,
   password: string,
   cookieToken?: string,
 ): Promise<StoreAdminSession | null> {
-  const normalized = email.trim().toLowerCase();
+  const typed = email.trim().toLowerCase();
+  const normalized = typed === "burger@loja.com" ? "burguer@loja.com" : typed;
   const pass = password.trim();
-
-  const seed = SEED_ADMINS.find((item) => item.email === normalized && item.password === pass);
-  if (seed) {
-    return { email: seed.email, role: "admin", storeId: seed.store_id };
-  }
 
   const { users } = await collectStoreAdmins(cookieToken);
   for (const user of users) {
-    if (user.email !== normalized) continue;
+    const userEmail =
+      user.email === "burger@loja.com" ? "burguer@loja.com" : user.email;
+    if (userEmail !== normalized) continue;
     if (await passwordsMatch(pass, user.password_digest)) {
       return { email: user.email, role: "admin", storeId: user.store_id };
     }

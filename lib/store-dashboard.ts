@@ -72,7 +72,7 @@ function addMonths(date: Date, months: number) {
 }
 
 function customerKey(order: OrderWithDetails) {
-  return digitsOnly(order.customer_phone) || order.customer_name.trim().toLowerCase();
+  return digitsOnly(order.customer_phone);
 }
 
 function inRange(iso: string, from: Date, to: Date) {
@@ -209,7 +209,7 @@ export function buildStoreDashboard(
     deliveredMonth: monthOrders.filter((order) => order.status === "delivered").length,
     deliveryOrders: monthOrders.filter((order) => order.order_type === "delivery").length,
     pickupOrders: monthOrders.filter((order) => order.order_type === "pickup").length,
-    payments: (["pix", "card", "cash"] as const)
+    payments: (["pix", "card_online", "card", "cash", "picpay"] as const)
       .map((method) => ({
         method,
         orders: paymentMap.get(method)?.orders ?? 0,

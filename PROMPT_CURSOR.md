@@ -5,7 +5,7 @@ Sistema web SaaS multi-lojas de cardápio digital e gestão de pedidos de delive
 O sistema roda em um único domínio principal (ex: `pedidosbertioga.com.br`) e permite isolar totalmente duas ou mais lojas independentes (Ex: Loja 1 - Açaí/Cuscuz; Loja 2 - Hamburgueria).
 
 Cada loja opera de forma 100% independente para o cliente e para a equipe da cozinha:
-- **Link do Cardápio (Cliente):** `/[storeSlug]` (Ex: `/acai` e `/burger`)
+- **Link do Cardápio (Cliente):** `/[storeSlug]` (Ex: `/acai` e `/burguer`)
 - **Painel KDS da Loja (Cozinha):** `/[storeSlug]/admin` (Isolado com login próprio)
 - **Painel Geral Plataforma (Master):** `/master` (Dona do sistema)
 

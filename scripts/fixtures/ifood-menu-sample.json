@@ -1,0 +1,48 @@
+[
+  {
+    "code": "CAT-ACAI",
+    "name": "Açaí",
+    "itens": [
+      {
+        "id": "item-1",
+        "description": "Açaí 500ml",
+        "details": "Açaí cremoso",
+        "unitPrice": 18,
+        "unitMinPrice": 18,
+        "logoUrl": "https://static-images.ifood.com.br/image/upload/t_medium/pratos/example.jpg",
+        "choices": [
+          {
+            "name": "Complementos grátis",
+            "min": 0,
+            "max": 3,
+            "garnishItens": [
+              { "description": "Granola", "unitPrice": 0 },
+              { "description": "Banana", "unitPrice": 0 }
+            ]
+          },
+          {
+            "name": "Adicionais",
+            "min": 0,
+            "max": 5,
+            "garnishItens": [
+              { "description": "Nutella", "unitPrice": 4 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CAT-CUSCUZ",
+    "name": "Cuscuz",
+    "itens": [
+      {
+        "id": "item-2",
+        "description": "Cuscuz com carne seca",
+        "details": "Bem recheado",
+        "unitPrice": 22,
+        "unitMinPrice": 22
+      }
+    ]
+  }
+]

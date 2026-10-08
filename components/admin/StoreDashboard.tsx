@@ -5,6 +5,7 @@ import { getOrdersByStore, getStoreCatalog, subscribeDemoDb } from "@/lib/demo-d
 import { startOrdersPolling } from "@/lib/orders-sync";
 import { downloadCsv } from "@/lib/csv";
 import { formatCurrency, formatDateTime, PAYMENT_LABEL, shortOrderId } from "@/lib/format";
+import { kitchenVisibleOrders } from "@/lib/order-ready";
 import { buildStoreDashboard, changePercent, type SeriesPoint } from "@/lib/store-dashboard";
 
 function deltaOrNone(current: number, previous: number) {
@@ -33,7 +34,7 @@ export function StoreDashboard({ storeSlug }: { storeSlug: string }) {
     };
   }, [storeSlug]);
 
-  const data = useMemo(() => buildStoreDashboard(orders), [orders]);
+  const data = useMemo(() => buildStoreDashboard(kitchenVisibleOrders(orders)), [orders]);
 
   if (!catalog) return <p className="p-6">Loja não encontrada.</p>;
 

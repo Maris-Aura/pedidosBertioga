@@ -1,9 +1,12 @@
 import type {
   Category,
+  ComplementGroup,
+  ComplementItem,
   Courier,
   Neighborhood,
   OptionItem,
   Product,
+  ProductComplementGroup,
   ProductOption,
   Store,
   StoreUser,
@@ -16,25 +19,27 @@ export const SEED_STORES: Store[] = [
     id: "store-acai",
     name: "Fast Cuscuz e Açaí",
     slug: "acai",
-    logo_url: "/stores/acai.svg",
+    logo_url: "/stores/acai.png",
     primary_color: "#f59e0b",
     pix_key: "13.123.456/0001-99",
     hours: "11:00–22:00",
     accepting_orders: true,
     active: true,
     created_at: now,
+    prep_minutes: 25,
   },
   {
     id: "store-burger",
     name: "Carioca Burguers",
-    slug: "burger",
-    logo_url: "/stores/burger.svg",
+    slug: "burguer",
+    logo_url: "/stores/burguer.svg",
     primary_color: "#dc2626",
     pix_key: "11987654321",
     hours: "18:00–23:30",
     accepting_orders: true,
     active: true,
     created_at: now,
+    prep_minutes: 25,
   },
 ];
 
@@ -52,15 +57,13 @@ export const SEED_USERS: StoreUser[] = [
     store_id: "store-acai",
     role: "admin",
     email: "acai@loja.com",
-    password: "admin123",
   },
   {
     id: "user-burger",
     user_id: "user-burger",
     store_id: "store-burger",
     role: "admin",
-    email: "burger@loja.com",
-    password: "admin123",
+    email: "burguer@loja.com",
   },
 ];
 
@@ -118,70 +121,19 @@ export const SEED_PRODUCTS: Product[] = [
   },
 ];
 
-export const SEED_OPTIONS: ProductOption[] = [
-  {
-    id: "opt-acai-size",
-    store_id: "store-acai",
-    product_id: "prod-acai-500",
-    title: "Tamanho",
-    min_choices: 1,
-    max_choices: 1,
-  },
-  {
-    id: "opt-acai-free",
-    store_id: "store-acai",
-    product_id: "prod-acai-500",
-    title: "Complementos grátis",
-    min_choices: 0,
-    max_choices: 3,
-  },
-  {
-    id: "opt-acai-paid",
-    store_id: "store-acai",
-    product_id: "prod-acai-500",
-    title: "Adicionais pagos",
-    min_choices: 0,
-    max_choices: 6,
-  },
-  {
-    id: "opt-smash-point",
-    store_id: "store-burger",
-    product_id: "prod-smash",
-    title: "Ponto da carne",
-    min_choices: 1,
-    max_choices: 1,
-  },
-  {
-    id: "opt-smash-extras",
-    store_id: "store-burger",
-    product_id: "prod-smash",
-    title: "Adicionais pagos",
-    min_choices: 0,
-    max_choices: 4,
-  },
-];
-
-export const SEED_OPTION_ITEMS: OptionItem[] = [
-  { id: "oi-500", option_id: "opt-acai-size", name: "500ml", price: 0 },
-  { id: "oi-700", option_id: "opt-acai-size", name: "700ml", price: 6 },
-  { id: "oi-leite", option_id: "opt-acai-free", name: "Leite em Pó", price: 0 },
-  { id: "oi-granola", option_id: "opt-acai-free", name: "Granola", price: 0 },
-  { id: "oi-morango", option_id: "opt-acai-free", name: "Morango", price: 0 },
-  { id: "oi-banana", option_id: "opt-acai-free", name: "Banana", price: 0 },
-  { id: "oi-nutella", option_id: "opt-acai-paid", name: "Nutella", price: 4 },
-  { id: "oi-leite-ninho", option_id: "opt-acai-paid", name: "Leite Ninho extra", price: 3 },
-  { id: "oi-medium", option_id: "opt-smash-point", name: "Ao ponto", price: 0 },
-  { id: "oi-well", option_id: "opt-smash-point", name: "Bem passado", price: 0 },
-  { id: "oi-bacon", option_id: "opt-smash-extras", name: "Bacon", price: 5 },
-  { id: "oi-egg", option_id: "opt-smash-extras", name: "Ovo", price: 3 },
-];
+/** Sem opções/complementos de demonstração — a loja cadastra os próprios. */
+export const SEED_OPTIONS: ProductOption[] = [];
+export const SEED_OPTION_ITEMS: OptionItem[] = [];
+export const SEED_COMPLEMENT_GROUPS: ComplementGroup[] = [];
+export const SEED_COMPLEMENT_ITEMS: ComplementItem[] = [];
+export const SEED_PRODUCT_COMPLEMENT_GROUPS: ProductComplementGroup[] = [];
 
 export const SEED_NEIGHBORHOODS: Neighborhood[] = [
-  { id: "nb-centro", store_id: "store-acai", name: "Centro", delivery_fee: 5 },
-  { id: "nb-albatroz", store_id: "store-acai", name: "Jardim Albatroz", delivery_fee: 8 },
-  { id: "nb-riviera", store_id: "store-acai", name: "Riviera", delivery_fee: 12 },
-  { id: "nb-centro-b", store_id: "store-burger", name: "Centro", delivery_fee: 6 },
-  { id: "nb-indaia", store_id: "store-burger", name: "Indaiá", delivery_fee: 9 },
+  { id: "nb-centro", store_id: "store-acai", name: "Centro", delivery_fee: 5, delivery_minutes: 20 },
+  { id: "nb-albatroz", store_id: "store-acai", name: "Jardim Albatroz", delivery_fee: 8, delivery_minutes: 25 },
+  { id: "nb-riviera", store_id: "store-acai", name: "Riviera", delivery_fee: 12, delivery_minutes: 35 },
+  { id: "nb-centro-b", store_id: "store-burger", name: "Centro", delivery_fee: 6, delivery_minutes: 20 },
+  { id: "nb-indaia", store_id: "store-burger", name: "Indaiá", delivery_fee: 9, delivery_minutes: 30 },
 ];
 
 export const SEED_COURIERS: Courier[] = [

@@ -7,12 +7,20 @@ import { formatCurrency } from "@/lib/format";
 export function PixBlock({
   payload,
   amount,
+  qrBase64,
+  ticketUrl,
 }: {
   payload: string;
   amount: number;
+  qrBase64?: string | null;
+  ticketUrl?: string | null;
 }) {
   const [copied, setCopied] = useState(false);
-  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(payload)}`;
+  const qrSrc = qrBase64
+    ? qrBase64.startsWith("data:")
+      ? qrBase64
+      : `data:image/png;base64,${qrBase64}`
+    : `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(payload)}`;
 
   useEffect(() => {
     setCopied(false);
@@ -51,6 +59,16 @@ export function PixBlock({
         <Copy className="size-4" />
         {copied ? "Código PIX copiado!" : "Copiar Código PIX"}
       </button>
+      {ticketUrl ? (
+        <a
+          href={ticketUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="block w-full text-center bg-emerald-600 text-white font-bold text-xs py-2.5 rounded-lg"
+        >
+          Abrir no app do banco
+        </a>
+      ) : null}
     </div>
   );
 }

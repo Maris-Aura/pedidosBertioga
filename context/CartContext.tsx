@@ -17,6 +17,7 @@ type CartContextValue = {
   itemCount: number;
   subtotal: number;
   addItem: (item: Omit<CartItem, "id">) => void;
+  replaceItems: (items: Omit<CartItem, "id">[]) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clear: () => void;
@@ -74,6 +75,10 @@ export function CartProvider({
     });
   }, []);
 
+  const replaceItems = useCallback((next: Omit<CartItem, "id">[]) => {
+    setItems(next.map((item) => ({ ...item, id: crypto.randomUUID() })));
+  }, []);
+
   const removeItem = useCallback((id: string) => {
     setItems((current) => current.filter((item) => item.id !== id));
   }, []);
@@ -99,11 +104,12 @@ export function CartProvider({
       itemCount,
       subtotal,
       addItem,
+      replaceItems,
       removeItem,
       updateQuantity,
       clear,
     };
-  }, [addItem, clear, items, removeItem, store, updateQuantity]);
+  }, [addItem, clear, items, removeItem, replaceItems, store, updateQuantity]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
