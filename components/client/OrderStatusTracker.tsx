@@ -20,6 +20,7 @@ import { buildPixCopyPaste } from "@/lib/pix";
 import {
   formatCurrency,
   ORDER_STATUS_FLOW,
+  orderIsCancelled,
   orderNumberLabel,
   orderStatusLabel,
   paymentLine,
@@ -135,7 +136,9 @@ export function OrderStatusTracker({
       : "";
 
   const currentIndex = ORDER_STATUS_FLOW.indexOf(order.status);
+  const cancelled = orderIsCancelled(order.status);
   const waitingOnlinePay =
+    !cancelled &&
     (order.payment_method === "pix" ||
       order.payment_method === "card_online" ||
       order.payment_method === "picpay") &&
@@ -175,7 +178,16 @@ export function OrderStatusTracker({
           </p>
         </div>
 
-        {!waitingOnlinePay ? (
+        {cancelled ? (
+          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left">
+            <p className="text-sm font-black text-red-800">Pedido cancelado</p>
+            <p className="text-xs text-red-700 mt-1">
+              {order.cancel_reason
+                ? `Motivo: ${order.cancel_reason}. Este pedido não será preparado nem entregue.`
+                : "A loja cancelou este pedido. Ele não será preparado nem entregue."}
+            </p>
+          </div>
+        ) : !waitingOnlinePay ? (
           <CustomerEtaBanner store={store} order={order} now={now} />
         ) : (
           <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-left">
@@ -333,7 +345,12 @@ export function OrderStatusTracker({
 
         <div className="space-y-4 pt-4 border-t text-left">
           <div className="font-bold text-sm text-gray-700">Status em Tempo Real:</div>
-          {waitingOnlinePay ? (
+          {cancelled ? (
+            <div className="flex items-center gap-3 font-bold text-red-700">
+              <div className="w-4 h-4 rounded-full bg-red-500" />
+              Cancelado
+            </div>
+          ) : waitingOnlinePay ? (
             <div className="flex items-center gap-3 font-bold" style={{ color: store.primary_color }}>
               <div
                 className="w-4 h-4 rounded-full animate-pulse"

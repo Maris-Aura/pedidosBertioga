@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChevronDown, MessageCircle, Printer } from "lucide-react";
+import { ChevronDown, MessageCircle, Printer, XCircle } from "lucide-react";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { getOrdersByStore } from "@/lib/demo-db";
 import { buildLoyaltyProfile } from "@/lib/loyalty";
 import { LoyaltyBadge } from "@/components/client/LoyaltyBadge";
@@ -10,6 +11,8 @@ import {
   formatCurrency,
   nextStatus,
   openWhatsAppChat,
+  orderIsCancelled,
+  orderIsClosed,
   orderNumberLabel,
   orderStatusLabel,
   paymentLine,
@@ -31,6 +34,7 @@ export function OrderCard({
   onAdvance,
   onAssignCourier,
   onPrint,
+  onCancel,
   appearance,
 }: {
   store: Store;
@@ -40,12 +44,17 @@ export function OrderCard({
   onAdvance: () => void;
   onAssignCourier: (courierId: string) => void;
   onPrint: () => void;
+  onCancel?: (reason: string) => void;
   appearance?: { night?: boolean; large?: boolean };
 }) {
   const [open, setOpen] = useState(order.status === "pending");
   const [needCourier, setNeedCourier] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelReason, setCancelReason] = useState("");
   const courierSelectRef = useRef<HTMLSelectElement>(null);
   const notifiedCourierRef = useRef<string | null>(null);
+  const cancelled = orderIsCancelled(order.status);
+  const closed = orderIsClosed(order.status);
   const upcoming = nextStatus(order.status);
   const message = whatsappStatusMessage(order, store.name);
   const selectedCourier = couriers.find((courier) => courier.id === order.courier_id);
@@ -111,13 +120,15 @@ export function OrderCard({
   const hairline = night ? "border-zinc-800" : "border-slate-200";
   const eta = computeOrderEta(store, order);
   const urgentBorder =
-    order.status !== "delivered" && eta.kitchenUrgency === "late"
-      ? "border-red-500"
-      : order.status !== "delivered" && eta.kitchenUrgency === "warn"
-        ? "border-amber-400"
-        : order.status === "pending"
+    cancelled
+      ? "border-red-400"
+      : !closed && eta.kitchenUrgency === "late"
+        ? "border-red-500"
+        : !closed && eta.kitchenUrgency === "warn"
           ? "border-amber-400"
-          : hairline;
+          : order.status === "pending"
+            ? "border-amber-400"
+            : hairline;
 
   return (
     <article className={`${card} rounded-xl border-2 overflow-hidden ${urgentBorder}`}>
@@ -135,9 +146,11 @@ export function OrderCard({
               className={`font-bold px-2 py-0.5 rounded-full ${large ? "text-xs" : "text-[10px]"} ${
                 order.status === "pending"
                   ? "bg-amber-100 text-amber-800"
-                  : order.status === "delivered"
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-sky-100 text-sky-800"
+                  : cancelled
+                    ? "bg-red-100 text-red-800"
+                    : order.status === "delivered"
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-sky-100 text-sky-800"
               }`}
             >
               {orderStatusLabel(order.status, order.order_type)}
@@ -171,7 +184,7 @@ export function OrderCard({
         <ChevronDown className={`size-4 shrink-0 ${muted} ${open ? "rotate-180" : ""}`} />
       </button>
 
-      {!open && upcoming ? (
+      {!open && upcoming && !cancelled ? (
         <div className={large ? "px-4 pb-4" : "px-3 pb-3"}>
           <button
             type="button"
@@ -230,7 +243,13 @@ export function OrderCard({
                 {paymentBadge(order)?.label}
               </div>
             ) : null}
-            {courierPaymentReminder(order) ? (
+            {cancelled ? (
+              <div className="text-xs font-bold rounded-lg px-2.5 py-2 bg-red-50 text-red-800">
+                Pedido cancelado
+                {order.cancel_reason ? ` · ${order.cancel_reason}` : ""}
+              </div>
+            ) : null}
+            {!cancelled && courierPaymentReminder(order) ? (
               <div className="text-xs font-bold rounded-lg px-2.5 py-2 bg-amber-100 text-amber-950">
                 {courierPaymentReminder(order)}
               </div>
@@ -248,7 +267,7 @@ export function OrderCard({
             ) : null}
           </div>
 
-          {order.order_type === "delivery" ? (
+          {order.order_type === "delivery" && !cancelled ? (
             <div>
               <label className={`block font-bold mb-1 ${large ? "text-sm" : "text-xs"} ${night ? "text-zinc-200" : "text-gray-700"}`}>
                 Motoboy — pode trocar se escolheu errado
@@ -305,7 +324,7 @@ export function OrderCard({
               <Printer className="size-4" />
               Imprimir
             </button>
-            {upcoming ? (
+            {upcoming && !cancelled ? (
               <button
                 type="button"
                 onClick={tryAdvance}
@@ -317,11 +336,28 @@ export function OrderCard({
                   : statusActionLabel(order.status, order.order_type)}
               </button>
             ) : (
-              <div className="text-xs font-bold text-emerald-700 flex items-center justify-center">
-                Concluído
+              <div
+                className={`text-xs font-bold flex items-center justify-center ${
+                  cancelled ? "text-red-700" : "text-emerald-700"
+                }`}
+              >
+                {cancelled ? "Cancelado" : "Concluído"}
               </div>
             )}
           </div>
+
+          {!cancelled && onCancel ? (
+            <button
+              type="button"
+              onClick={() => setConfirmCancel(true)}
+              className={`w-full font-bold rounded-lg flex items-center justify-center gap-1 ${
+                large ? "text-sm py-3" : "text-xs py-2"
+              } ${night ? "bg-red-950 text-red-200 hover:bg-red-900" : "bg-red-50 text-red-700 hover:bg-red-100"}`}
+            >
+              <XCircle className="size-4" />
+              Cancelar pedido
+            </button>
+          ) : null}
 
           <button
             type="button"
@@ -332,6 +368,52 @@ export function OrderCard({
             Avisar no WhatsApp
           </button>
         </div>
+      ) : null}
+
+      {confirmCancel ? (
+        <ConfirmDialog title="Cancelar este pedido?" onClose={() => setConfirmCancel(false)}>
+          <p className="text-sm text-slate-600">
+            O pedido #{orderNumberLabel(order)} de {order.customer_name} sai da cozinha e o
+            cliente vê como cancelado. Vale para qualquer status, inclusive já entregue.
+          </p>
+          <label className="block text-xs font-bold text-slate-700">
+            Motivo
+            <input
+              value={cancelReason}
+              onChange={(event) => setCancelReason(event.target.value)}
+              placeholder="Ex.: falha no sistema"
+              className="mt-1 w-full border rounded-lg p-2 text-sm font-medium"
+            />
+          </label>
+          <div className="flex gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setConfirmCancel(false)}
+              className="flex-1 text-xs font-bold py-2 rounded-lg bg-slate-100"
+            >
+              Voltar
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const reason = cancelReason.trim() || "Cancelado pela loja";
+                onCancel?.(reason);
+                openWhatsAppChat(
+                  order.customer_phone,
+                  whatsappStatusMessage(
+                    { ...order, status: "cancelled", cancel_reason: reason },
+                    store.name,
+                  ),
+                );
+                setConfirmCancel(false);
+                setCancelReason("");
+              }}
+              className="flex-1 text-xs font-black py-2 rounded-lg bg-red-600 text-white"
+            >
+              Confirmar cancelamento
+            </button>
+          </div>
+        </ConfirmDialog>
       ) : null}
     </article>
   );

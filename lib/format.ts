@@ -33,6 +33,7 @@ export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
   preparing: "Em Produção",
   out_for_delivery: "Saiu para Entrega",
   delivered: "Entregue",
+  cancelled: "Cancelado",
 };
 
 const PICKUP_STATUS_LABEL: Record<OrderStatus, string> = {
@@ -40,6 +41,7 @@ const PICKUP_STATUS_LABEL: Record<OrderStatus, string> = {
   preparing: "Em Produção",
   out_for_delivery: "Pronto para Retirar",
   delivered: "Retirado",
+  cancelled: "Cancelado",
 };
 
 export const ORDER_STATUS_FLOW: OrderStatus[] = [
@@ -87,11 +89,21 @@ export function paymentLine(order: {
   return `${base}${detail}${change}`;
 }
 
+export function orderIsCancelled(status: OrderStatus | string | null | undefined) {
+  return status === "cancelled" || status === "canceled";
+}
+
+export function orderIsClosed(status: OrderStatus | string | null | undefined) {
+  return status === "delivered" || orderIsCancelled(status);
+}
+
 export function orderStatusLabel(status: OrderStatus, orderType: OrderType = "delivery") {
-  return orderType === "pickup" ? PICKUP_STATUS_LABEL[status] : ORDER_STATUS_LABEL[status];
+  const labels = orderType === "pickup" ? PICKUP_STATUS_LABEL : ORDER_STATUS_LABEL;
+  return labels[status] ?? String(status);
 }
 
 export function nextStatus(status: OrderStatus): OrderStatus | null {
+  if (orderIsClosed(status)) return null;
   const index = ORDER_STATUS_FLOW.indexOf(status);
   return index >= 0 && index < ORDER_STATUS_FLOW.length - 1
     ? ORDER_STATUS_FLOW[index + 1]
@@ -138,7 +150,9 @@ export function formatPhone(value: string) {
 
 export function whatsappPhone(phone: string) {
   const digits = digitsOnly(phone);
-  return digits.startsWith("55") ? digits : `55${digits}`;
+  // 12–13 dígitos já vêm com o país (55). 10–11 dígitos são DDD + número, inclusive DDD 55.
+  if (digits.startsWith("55") && digits.length >= 12) return digits;
+  return `55${digits}`;
 }
 
 export function whatsappLink(phone: string, text: string) {
@@ -183,11 +197,21 @@ export function openWhatsAppChat(phone: string, text: string) {
 export function whatsappStatusMessage(
   order: Pick<
     Order,
-    "id" | "customer_name" | "status" | "order_type" | "display_number" | "scheduled_for"
+    | "id"
+    | "customer_name"
+    | "status"
+    | "order_type"
+    | "display_number"
+    | "scheduled_for"
+    | "cancel_reason"
   >,
   storeName: string,
 ) {
   const code = orderNumberLabel(order);
+  if (orderIsCancelled(order.status)) {
+    const reason = order.cancel_reason?.trim() || "cancelado pela loja";
+    return `Olá ${order.customer_name}, seu pedido #${code} na ${storeName} foi cancelado. Motivo: ${reason}. Pedimos desculpas pelo transtorno. Se quiser, você pode fazer um novo pedido pelo cardápio.`;
+  }
   const status = orderStatusLabel(order.status, order.order_type);
   const when = order.scheduled_for
     ? ` Agendado para ${new Date(order.scheduled_for).toLocaleString("pt-BR", {

@@ -112,7 +112,7 @@ create table if not exists public.orders (
   payment_method text not null check (payment_method in ('pix', 'card', 'cash')),
   change_for numeric(10,2),
   status text not null default 'pending' check (
-    status in ('pending', 'preparing', 'out_for_delivery', 'delivered')
+    status in ('pending', 'preparing', 'out_for_delivery', 'delivered', 'cancelled')
   ),
   total_amount numeric(10,2) not null,
   courier_id uuid references public.couriers(id),

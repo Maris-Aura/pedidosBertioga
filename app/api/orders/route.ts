@@ -3,7 +3,7 @@ import { canAccessStore } from "@/lib/auth/access";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { orderIsConfirmed } from "@/lib/order-ready";
 import { getRemoteOrder, listRemoteOrders, saveRemoteOrder } from "@/lib/remote-orders";
-import type { OrderWithDetails } from "@/lib/types";
+import { isOrderStatus, type OrderWithDetails } from "@/lib/types";
 
 function publicOrder(order: OrderWithDetails) {
   return order;
@@ -58,10 +58,23 @@ export async function POST(request: NextRequest) {
       { status: 403 },
     );
   }
+  const requestedStatus = isOrderStatus(order.status) ? order.status : existing.status;
+  const nextStatus =
+    existing.status === "cancelled" && requestedStatus !== "cancelled"
+      ? "cancelled"
+      : requestedStatus;
   const next: OrderWithDetails = {
     ...existing,
-    status: order.status ?? existing.status,
+    status: nextStatus,
     courier_id: order.courier_id !== undefined ? order.courier_id : existing.courier_id,
+    cancel_reason:
+      nextStatus === "cancelled"
+        ? (order.cancel_reason ?? existing.cancel_reason ?? "Cancelado pela loja")
+        : null,
+    cancelled_at:
+      nextStatus === "cancelled"
+        ? (order.cancelled_at ?? existing.cancelled_at ?? new Date().toISOString())
+        : null,
   };
   const result = await saveRemoteOrder(publicOrder(next));
   return NextResponse.json({ ok: true, remote: result.remote, order: next });

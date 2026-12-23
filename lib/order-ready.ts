@@ -1,4 +1,5 @@
 import { isDeliveryPaymentMethod, isOnlinePaymentMethod } from "@/lib/apply-payment";
+import { orderIsCancelled } from "@/lib/format";
 import { orderIsScheduledUpcoming } from "@/lib/order-schedule";
 import type { OrderWithDetails, PaymentMethod, PaymentStatus } from "@/lib/types";
 
@@ -41,4 +42,8 @@ export function kitchenVisibleOrders(orders: OrderWithDetails[]) {
 
 export function confirmedOrders(orders: OrderWithDetails[]) {
   return orders.filter(orderIsConfirmed);
+}
+
+export function saleOrders(orders: OrderWithDetails[]) {
+  return orders.filter((order) => orderIsConfirmed(order) && !orderIsCancelled(order.status));
 }

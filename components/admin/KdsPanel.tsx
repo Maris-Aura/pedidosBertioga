@@ -7,11 +7,12 @@ import {
   getOrdersByStore,
   getStoreCatalog,
   subscribeDemoDb,
+  cancelOrder,
   updateOrderStatus,
 } from "@/lib/demo-db";
 import { alertNewKitchenOrder, kitchenAudioReady, notifyNewKitchenOrder, requestKitchenNotifications, unlockKitchenAudio } from "@/lib/audio";
 import { kitchenNeedsAttention, kitchenShouldSeeOrder, kitchenVisibleOrders } from "@/lib/order-ready";
-import { KDS_ACTIVE_STATUSES, nextStatus } from "@/lib/format";
+import { KDS_ACTIVE_STATUSES, nextStatus, orderIsClosed } from "@/lib/format";
 import type { OrderStatus, OrderWithDetails, StoreCatalog } from "@/lib/types";
 import {
   storeAutoPrintOrders,
@@ -106,7 +107,7 @@ export function KdsPanel({ storeSlug }: { storeSlug: string }) {
       const nextOrders = kitchenVisibleOrders(getOrdersByStore(data.store.id));
       setOrders(nextOrders);
 
-      const live = nextOrders.filter((order) => order.status !== "delivered");
+      const live = nextOrders.filter((order) => !orderIsClosed(order.status));
       if (!initialized.current) {
         live.forEach((order) => {
           seenIds.current.add(order.id);
@@ -223,6 +224,11 @@ export function KdsPanel({ storeSlug }: { storeSlug: string }) {
     }
   }
 
+  function cancel(order: OrderWithDetails, reason: string) {
+    cancelOrder(order.id, reason);
+    if (order.status === "pending") setAlarmOn(false);
+  }
+
   async function enableKitchen() {
     const ok = await unlockKitchenAudio();
     setAudioReady(ok);
@@ -249,12 +255,14 @@ export function KdsPanel({ storeSlug }: { storeSlug: string }) {
       preparing: [],
       out_for_delivery: [],
       delivered: [],
+      cancelled: [],
     };
     for (const order of orders) {
-      map[order.status].push(order);
+      const bucket = map[order.status] ?? map.cancelled;
+      bucket.push(order);
     }
     // Pedidos de agora primeiro; agendados depois, pelo horário marcado.
-    (["pending", "preparing", "out_for_delivery", "delivered"] as const).forEach((status) => {
+    (["pending", "preparing", "out_for_delivery", "delivered", "cancelled"] as const).forEach((status) => {
       map[status].sort((a, b) => {
         const aAt = a.scheduled_for ? Date.parse(a.scheduled_for) : Date.parse(a.created_at);
         const bAt = b.scheduled_for ? Date.parse(b.scheduled_for) : Date.parse(b.created_at);
@@ -316,7 +324,7 @@ export function KdsPanel({ storeSlug }: { storeSlug: string }) {
         ) : null}
       </div>
 
-      {orders.filter((order) => order.status !== "delivered").length === 0 ? (
+      {orders.filter((order) => !orderIsClosed(order.status)).length === 0 ? (
         <div className={`${panel} rounded-xl p-8 text-center text-sm ${muted}`}>
           Nenhum pedido em andamento. Deixe esta tela aberta para ouvir o alarme.
         </div>
@@ -348,6 +356,7 @@ export function KdsPanel({ storeSlug }: { storeSlug: string }) {
                   onAdvance={() => advance(order)}
                   onAssignCourier={(courierId) => assignCourier(order.id, courierId || null)}
                   onPrint={() => void print(order, receiptWidth, true)}
+                  onCancel={(reason) => cancel(order, reason)}
                 />
               ))}
             </section>
@@ -368,18 +377,19 @@ export function KdsPanel({ storeSlug }: { storeSlug: string }) {
         </div>
       )}
 
-      {!tv && columns.delivered.length > 0 ? (
+      {!tv && columns.delivered.length + columns.cancelled.length > 0 ? (
         <section>
           <button
             type="button"
             onClick={() => setShowArchived((value) => !value)}
             className={`text-xs font-bold ${muted}`}
           >
-            {showArchived ? "▾" : "▸"} Arquivados ({columns.delivered.length})
+            {showArchived ? "▾" : "▸"} Arquivados (
+            {columns.delivered.length + columns.cancelled.length})
           </button>
           {showArchived ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-              {columns.delivered.map((order) => (
+              {[...columns.cancelled, ...columns.delivered].map((order) => (
                 <OrderCard
                   key={order.id}
                   store={catalog.store}
@@ -393,6 +403,7 @@ export function KdsPanel({ storeSlug }: { storeSlug: string }) {
                     large: Boolean(catalog.store.kitchen_large_font),
                   }}
                   onPrint={() => void print(order, receiptWidth, true)}
+                  onCancel={(reason) => cancel(order, reason)}
                 />
               ))}
             </div>

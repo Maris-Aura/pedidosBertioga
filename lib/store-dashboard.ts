@@ -205,7 +205,8 @@ export function buildStoreDashboard(
     customers: customers.size,
     newCustomersMonth,
     returningCustomersMonth,
-    openOrders: orders.filter((order) => order.status !== "delivered").length,
+    openOrders: orders.filter((order) => order.status !== "delivered" && order.status !== "cancelled")
+      .length,
     deliveredMonth: monthOrders.filter((order) => order.status === "delivered").length,
     deliveryOrders: monthOrders.filter((order) => order.order_type === "delivery").length,
     pickupOrders: monthOrders.filter((order) => order.order_type === "pickup").length,

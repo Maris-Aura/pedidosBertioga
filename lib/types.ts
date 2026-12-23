@@ -2,7 +2,20 @@ export type OrderStatus =
   | "pending"
   | "preparing"
   | "out_for_delivery"
-  | "delivered";
+  | "delivered"
+  | "cancelled";
+
+export const ORDER_STATUSES: OrderStatus[] = [
+  "pending",
+  "preparing",
+  "out_for_delivery",
+  "delivered",
+  "cancelled",
+];
+
+export function isOrderStatus(value: unknown): value is OrderStatus {
+  return typeof value === "string" && ORDER_STATUSES.includes(value as OrderStatus);
+}
 
 export type OrderType = "delivery" | "pickup";
 export type PaymentMethod = "pix" | "card_online" | "card" | "cash" | "picpay";
@@ -207,6 +220,8 @@ export type Order = {
   courier_id: string | null;
   notes: string | null;
   created_at: string;
+  cancel_reason?: string | null;
+  cancelled_at?: string | null;
   coupon_code?: string | null;
   discount?: number;
   display_number?: number;

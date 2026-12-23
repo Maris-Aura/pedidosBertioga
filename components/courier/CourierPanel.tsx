@@ -9,6 +9,7 @@ import {
 } from "@/lib/demo-db";
 import { startOrdersPolling } from "@/lib/orders-sync";
 import { kitchenShouldSeeOrder } from "@/lib/order-ready";
+import { orderIsClosed } from "@/lib/format";
 import { courierPaymentReminder } from "@/lib/dispatch";
 import { formatCurrency, formatDateTime, paymentLine, orderStatusLabel, shortOrderId } from "@/lib/format";
 import { fullDeliveryAddress } from "@/lib/maps";
@@ -48,7 +49,7 @@ export function CourierPanel({
         (order) =>
           order.courier_id === courierId &&
           order.order_type === "delivery" &&
-          order.status !== "delivered" &&
+          !orderIsClosed(order.status) &&
           kitchenShouldSeeOrder(order),
       ),
     [courierId, orders],

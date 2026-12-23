@@ -911,7 +911,25 @@ export function updateOrderStatus(orderId: string, status: OrderStatus) {
   const db = readDb();
   const order = db.orders.find((item) => item.id === orderId);
   if (!order) return null;
+  if (order.status === "cancelled" && status !== "cancelled") return hydrateOrder(db, order);
   order.status = status;
+  if (status !== "cancelled") {
+    order.cancel_reason = null;
+    order.cancelled_at = null;
+  }
+  writeDb(db);
+  const hydrated = hydrateOrder(db, order);
+  void persistOrder(hydrated);
+  return hydrated;
+}
+
+export function cancelOrder(orderId: string, reason?: string | null) {
+  const db = readDb();
+  const order = db.orders.find((item) => item.id === orderId);
+  if (!order) return null;
+  order.status = "cancelled";
+  order.cancel_reason = reason?.trim() || order.cancel_reason || "Cancelado pela loja";
+  order.cancelled_at = order.cancelled_at ?? new Date().toISOString();
   writeDb(db);
   const hydrated = hydrateOrder(db, order);
   void persistOrder(hydrated);

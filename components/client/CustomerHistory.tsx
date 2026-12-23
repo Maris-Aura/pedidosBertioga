@@ -7,7 +7,7 @@ import { useCart } from "@/context/CartContext";
 import { eraseOrdersByPhone, getOrdersByPhone, getStoreCatalog } from "@/lib/demo-db";
 import { buildLoyaltyProfile } from "@/lib/loyalty";
 import { LoyaltyBadge } from "./LoyaltyBadge";
-import { formatCurrency, formatDateTime, formatPhone, orderNumberLabel, phoneIsComplete } from "@/lib/format";
+import { formatCurrency, formatDateTime, formatPhone, orderNumberLabel, orderStatusLabel, phoneIsComplete } from "@/lib/format";
 import { patchCustomerProfile, readCustomerProfile } from "@/lib/customer-profile";
 import { confirmedOrders } from "@/lib/order-ready";
 import { pullOrdersByPhone } from "@/lib/orders-sync";
@@ -136,6 +136,16 @@ export function CustomerHistory({ storeSlug }: { storeSlug: string }) {
           <div className="flex justify-between text-sm">
             <span className="font-mono font-bold">#{orderNumberLabel(order)}</span>
             <span className="text-gray-500">{formatDateTime(order.created_at)}</span>
+          </div>
+          <div
+            className={`text-xs font-bold ${
+              order.status === "cancelled" ? "text-red-700" : "text-slate-600"
+            }`}
+          >
+            {orderStatusLabel(order.status, order.order_type)}
+            {order.status === "cancelled" && order.cancel_reason
+              ? ` · ${order.cancel_reason}`
+              : ""}
           </div>
           <div className="text-sm">
             {order.items.map((item) => (

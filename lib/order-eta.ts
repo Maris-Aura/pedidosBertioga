@@ -137,6 +137,15 @@ export function customerEtaCopy(
   order: OrderWithDetails,
   nowMs = Date.now(),
 ) {
+  if (order.status === "cancelled") {
+    return {
+      title: "Pedido cancelado",
+      detail: order.cancel_reason
+        ? `Motivo: ${order.cancel_reason}`
+        : "A loja cancelou este pedido.",
+    };
+  }
+
   if (order.status === "delivered") {
     return {
       title: "Pedido concluído",

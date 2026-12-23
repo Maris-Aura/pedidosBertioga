@@ -72,6 +72,7 @@ export function ordersByPhone(orders: OrderWithDetails[], phone: string) {
   return orders
     .filter((order) => phoneDigits(order.customer_phone) === digits)
     .filter(orderIsConfirmed)
+    .filter((order) => order.status !== "cancelled")
     .sort((a, b) => a.created_at.localeCompare(b.created_at));
 }
 

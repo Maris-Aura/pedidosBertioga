@@ -17,6 +17,7 @@ import {
   unlockKitchenAudio,
 } from "@/lib/audio";
 import { kitchenShouldSeeOrder } from "@/lib/order-ready";
+import { orderIsClosed } from "@/lib/format";
 import { storeIsReceivingOrders } from "@/lib/store-hours";
 import { startOrdersPolling } from "@/lib/orders-sync";
 
@@ -77,7 +78,7 @@ export function KitchenOrderWatcher({ storeSlug }: { storeSlug: string }) {
     if (!initialized.current) {
       seen.current = readSeen(store.id);
       const live = getOrdersByStore(store.id).filter(
-        (order) => kitchenShouldSeeOrder(order) && order.status !== "delivered",
+        (order) => kitchenShouldSeeOrder(order) && !orderIsClosed(order.status),
       );
       live.forEach((order) => seen.current.add(order.id));
       writeSeen(store.id, seen.current);
@@ -89,7 +90,7 @@ export function KitchenOrderWatcher({ storeSlug }: { storeSlug: string }) {
       if (!current) return;
       setStoreOpen(storeIsReceivingOrders(current));
       const live = getOrdersByStore(current.id).filter(
-        (order) => kitchenShouldSeeOrder(order) && order.status !== "delivered",
+        (order) => kitchenShouldSeeOrder(order) && !orderIsClosed(order.status),
       );
       const newcomers = live.filter((order) => !seen.current.has(order.id));
       newcomers.forEach((order) => seen.current.add(order.id));

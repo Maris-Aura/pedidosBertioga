@@ -7,6 +7,7 @@ import {
   type EtaUrgency,
 } from "@/lib/order-eta";
 import { orderIsScheduledUpcoming, formatScheduleLabel } from "@/lib/order-schedule";
+import { orderIsClosed } from "@/lib/format";
 import type { OrderWithDetails, Store } from "@/lib/types";
 
 function urgencyClasses(urgency: EtaUrgency, night: boolean) {
@@ -43,7 +44,7 @@ export function KitchenOrderTimer({
     return () => window.clearInterval(id);
   }, []);
 
-  if (order.status === "delivered") return null;
+  if (orderIsClosed(order.status)) return null;
 
   const eta = computeOrderEta(store, order, now);
   if (orderIsScheduledUpcoming(order, now)) {
